@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Weather App</title>
+  <style>
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: 'Arial', sans-serif;
+      height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      background: linear-gradient(rgba(255,255,255,0.4), rgba(255,255,255,0.4)),
+                  url('https://images.unsplash.com/photo-1501973801540-537f08ccae7b') no-repeat center center/cover;
+
+    }
+
+    .weather-card {
+      background: rgba(255, 255, 255, 0.85);
+      padding: 30px;
+      border-radius: 15px;
+      width: 350px;
+      text-align: center;
+      box-shadow: 0 8px 25px rgba(0, 0, 0, 0.3);
+    }
+
+    .weather-card h2 {
+      margin-bottom: 20px;
+      font-size: 28px;
+      color: #333;
+    }
+
+    .weather-card input, 
+    .weather-card select, 
+    .weather-card button {
+      padding: 10px;
+      margin: 8px 0;
+      border-radius: 8px;
+      border: 1px solid #ccc;
+      font-size: 16px;
+    }
+
+    .weather-card input, .weather-card select {
+      width: 90%;
+    }
+
+    .weather-card button {
+      width: 100%;
+      background: #4CAF50;
+      color: white;
+      font-weight: bold;
+      cursor: pointer;
+      transition: 0.3s;
+      border: none;
+    }
+
+    .weather-card button:hover {
+      background: #45a049;
+    }
+
+    #weather-result {
+      margin-top: 20px;
+    }
+
+    #weather-result img {
+      width: 100px;
+    }
+
+    #weather-result h3 {
+      margin: 10px 0;
+      color: #444;
+    }
+
+    #weather-result p {
+      margin: 5px 0;
+      color: #555;
+    }
+  </style>
+</head>
+<body>
+  <div class="weather-card">
+    <h2>Weather Forecast</h2>
+    <input type="text" id="city" placeholder="Enter city name">
+    <select id="language">
+      <option value="en">English</option>
+      <option value="hi">Hindi</option>
+    </select>
+    <button onclick="getWeather()">Get Weather</button>
+
+    <div id="weather-result"></div>
+  </div>
+
+  <script>
+    function getWeather() {
+      const city = document.getElementById("city").value.trim();
+      const language = document.getElementById("language").value;
+
+      if (!city) {
+        alert("Please enter a city name!");
+        return;
+      }
+
+      const formData = new FormData();
+      formData.append("city", city);
+      formData.append("language", language);
+
+      fetch("/get_weather", {
+        method: "POST",
+        body: formData
+      })
+      .then(response => response.json())
+      .then(data => {
+        const resultDiv = document.getElementById("weather-result");
+        if (data.error) {
+          resultDiv.innerHTML = `<p style="color:red;">${data.error}</p>`;
+        } else {
+          resultDiv.innerHTML = `
+            <h3>${data.city}, ${data.country}</h3>
+            <img src="http://openweathermap.org/img/wn/${data.icon}@2x.png" alt="weather icon">
+            <p>${data.description}</p>
+            <p>Temperature: ${data.temperature}°C</p>
+            <p>Feels like: ${data.feels_like}°C</p>
+            <p>Humidity: ${data.humidity}%</p>
+            <p>Wind Speed: ${data.wind_speed} m/s</p>
+          `;
+        }
+      })
+      .catch(err => {
+        console.error(err);
+        alert("Error fetching weather data.");
+      });
+    }
+  </script>
+</body>
+</html>

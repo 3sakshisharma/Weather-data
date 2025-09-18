@@ -1,0 +1,84 @@
+
+
+
+
+/* body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: url('weather-bg.jpg') no-repeat center center fixed;
+    background-size: cover;
+    color: #fff;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+}
+
+.container {
+    background: rgba(0,0,0,0.6);
+    padding: 30px;
+    border-radius: 15px;
+    text-align: center;
+    width: 350px;
+}
+
+input, select, button {
+    padding: 10px;
+    margin: 5px 0;
+    border-radius: 5px;
+    border: none;
+}
+
+button {
+    cursor: pointer;
+    background-color: #1e90ff;
+    color: #fff;
+    font-weight: bold;
+}
+
+.weather-result img {
+    width: 100px;
+    height: 100px;
+}
+ 
+
+
+
+body {
+    margin: 0;
+    padding: 0;
+    font-family: Arial, sans-serif;
+    background: url('https://images.unsplash.com/photo-1506744038136-46273834b3fb') no-repeat center center fixed;
+    background-size: cover;
+}
+
+.container {
+    text-align: center;
+    background: rgba(0,0,0,0.6);
+    color: #fff;
+    padding: 30px;
+    margin: 100px auto;
+    width: 400px;
+    border-radius: 10px;
+}
+
+input, select, button {
+    padding: 10px;
+    margin: 10px 0;
+    width: 80%;
+    border-radius: 5px;
+    border: none;
+}
+
+button {
+    background-color: #1E90FF;
+    color: white;
+    cursor: pointer;
+}
+
+.weather-box {
+    margin-top: 20px;
+    padding: 20px;
+    background: rgba(255,255,255,0.2);
+    border-radius: 10px;
+} */
